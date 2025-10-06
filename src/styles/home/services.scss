@@ -1,0 +1,183 @@
+/* ===========================
+   Services Section (Carousel)
+   =========================== */
+
+.services {
+  position: relative;             /* anchor for corner brand */
+  background: #0f231d;
+  
+  
+  padding-block: clamp(40px, 6vh, 72px);
+  overflow: hidden;               /* clip big corner logo */
+}
+
+/* Heading row */
+.services__head {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.services__title {
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  color: var(--mantine-color-brand-4);
+  letter-spacing: 1px;
+  font-weight: 900;
+  font-size: clamp(28px, 3.6vw, 56px);
+}
+
+.services__logo {
+  height: clamp(24px, 4.6vw, 40px);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ===========================
+   Right-aligned carousel rail
+   =========================== */
+
+/* The wrapper becomes a flex row so we can push the slider right */
+.services__rail {
+  display: flex;
+  justify-content: flex-end;   /* shove child to the right edge */
+}
+
+/* Give the Carousel a concrete width and right-align it */
+.services__rail .services-carousel {
+  width: min(72vw, 1200px);    /* tweak to match mock spacing */
+  margin-left: auto;           /* ensures it hugs the right side */
+}
+
+@media (max-width: 1024px) {
+  .services__rail .services-carousel {
+    width: 100%;
+  }
+}
+
+/* ===========================
+   Card styles
+   =========================== */
+.service-card {
+  border: 2px solid var(--mantine-color-brand-4);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #122823;
+  display: grid;
+  grid-template-rows: auto auto;
+  height: 100%;
+}
+
+.service-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.5;      /* adjust to match your crop */
+  overflow: hidden;
+}
+
+.service-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-card__body {
+  background: var(--mantine-color-brand-4);
+  color: #0e211c;
+  padding: 16px 18px 18px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.service-card__title {
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .2px;
+  font-size: 18px;
+  margin: 0;
+}
+
+.service-card__text {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: #0b1c16;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.service-card__cta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #0b1c16;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+/* ===========================
+   Carousel theming (Mantine v8)
+   =========================== */
+.services-carousel {
+  /* Controls: neon square buttons */
+  .mantine-Carousel-control {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--mantine-color-brand-4);
+    background: rgba(18, 40, 35, .75);
+    color: var(--mantine-color-brand-4);
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+
+  .mantine-Carousel-control:hover {
+    background: var(--mantine-color-brand-4);
+    color: #0e211c;
+    border-color: var(--mantine-color-brand-4);
+  }
+
+  /* Pull controls slightly outside like the mock */
+  .mantine-Carousel-control[data-direction="prev"] { left: -12px; }
+  .mantine-Carousel-control[data-direction="next"] { right: -12px; }
+
+  /* Dots */
+  .mantine-Carousel-indicators {
+    margin-top: 10px;
+  }
+  .mantine-Carousel-indicator {
+    background: rgba(210,253,129,.45);
+  }
+  .mantine-Carousel-indicator[data-active] {
+    background: var(--mantine-color-brand-4);
+  }
+}
+
+/* ===========================
+   Bottom-left corner brand
+   =========================== */
+.services__cornerBrand {
+  position: absolute;
+  left: clamp(10px, 4vw, 32px);
+  bottom: clamp(6px, 2.5vw, 24px);
+  height: clamp(72px, 14vh, 140px);
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 22px rgba(0,0,0,.35));
+  user-select: none;
+  -webkit-user-drag: none;
+
+  @media (max-width: 768px) {
+    opacity: 0.5;
+    height: 64px;
+  }
+}

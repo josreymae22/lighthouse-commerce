@@ -1,0 +1,27 @@
+/* Brand CTA pill: same look as header "Book a Consult" */
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding-block: 10px;
+  padding-inline: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 18px;
+  font-weight: 800; /* header CTA is bold */
+  background: var(--mantine-color-brand-4); /* #d2fd81 */
+  color: #0e211c;
+  cursor: pointer;
+  border: none;
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.cta-pill:hover {
+  background: var(--mantine-color-brand-5);
+}
+
+.cta-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(210,253,129,.45);
+}

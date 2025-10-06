@@ -1,0 +1,128 @@
+.process {
+  background: #0f231d; /* same deep green site bg */
+  border-top: 2px solid var(--mantine-color-brand-4);
+  
+  padding-block: clamp(48px, 7vh, 100px);
+}
+
+.process__title {
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  text-align: center;
+  color: var(--mantine-color-brand-4);
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: clamp(32px, 3.6vw, 64px);
+  margin: 0 0 24px;
+}
+
+.process__grid {
+  margin-top: 12px;
+  align-items: stretch;
+}
+
+.process__left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  min-height: 100%;
+}
+
+.process__lead {
+  color: rgba(255,255,255,.9);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 60ch;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.process__body {
+  color: rgba(255,255,255,.85);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 58ch;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.process__cta {
+  margin-top: 10px;
+}
+
+/* bottom-left badge */
+.process__badge {
+  margin-top: auto;
+  height: 120px;
+  opacity: .9;
+  user-select: none;
+  -webkit-user-drag: none;
+  align-self: flex-start;
+}
+
+/* --- ACCORDION: match screenshot --- */
+
+.proc-acc {
+  margin-top: 8px;
+  background: transparent;
+}
+
+/* each row has a neon divider on top; last one also gets a bottom line */
+.proc-acc__item {
+  border-top: 1px solid rgba(210, 253, 129, 0.55);
+}
+.proc-acc__item:last-child {
+  border-bottom: 1px solid rgba(210, 253, 129, 0.55);
+}
+
+/* label row */
+.proc-acc__control {
+  position: relative;
+  padding: 14px 0 14px 44px; /* room for the left icon box */
+  color: rgba(255, 255, 255, 0.95);
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  background: transparent;
+}
+
+/* hide Mantine's default chevron */
+.proc-acc__chevron {
+  display: none !important;
+}
+
+/* custom + box on the far left */
+.proc-acc__control::before {
+  content: "+";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--mantine-color-brand-4);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--mantine-color-brand-4);
+  font-weight: 700;
+  line-height: 1;
+  font-size: 14px;
+}
+
+/* when opened, turn + into –  (minus) */
+.proc-acc__control[data-active="true"]::before {
+  content: "–"; /* en-dash looks cleaner than hyphen */
+  font-size: 16px;
+}
+
+/* panel (opened content) */
+.proc-acc__panel {
+  padding: 14px 0 18px 44px; /* align with label text */
+  background: transparent;
+}
+
+.process__panel-text {
+  color: rgba(210, 253, 129, 0.9); /* lime-tinted like your mock */
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 60ch;
+}

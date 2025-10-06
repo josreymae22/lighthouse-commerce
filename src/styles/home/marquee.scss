@@ -1,0 +1,112 @@
+/* =========================================
+   Neon Marquee — OUTLINED (crisp, no glow)
+   ========================================= */
+
+:root {
+  --brand-lime: #d2fd81; /* fallback if Mantine var missing */
+}
+
+/* Wrapper strip */
+.marquee {
+  /* tunables */
+  --speed: 18s;                          /* 14s faster, 22s slower */
+  --stroke: 2.5px;                        /* outline thickness */
+  --gap-x: clamp(22px, 3.6vw, 54px);      /* spacing between words */
+  --lime: var(--mantine-color-brand-4, var(--brand-lime));
+
+  background: #000;
+  
+  
+  overflow: hidden;
+  padding-block: clamp(8px, 1.8vw, 16px);
+}
+
+/* Viewport */
+.marquee__viewport {
+  position: relative;
+  height: clamp(40px, 8.2vw, 110px);
+  overflow: hidden;
+}
+
+/* Tracks (clone offset via transform => prevents overlap) */
+.marquee__track,
+.marquee__track--clone {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee__track { animation: marquee-a var(--speed) linear infinite; }
+.marquee__track--clone {
+  transform: translateX(100%);
+  animation: marquee-b var(--speed) linear infinite;
+}
+
+/* Words — crisp outlined lime, no fill, no glow */
+.marquee__word {
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-inline: var(--gap-x);
+  font-size: clamp(28px, 6.5vw, 96px);
+  user-select: none;
+
+  color: var(--lime);                       /* stroke color */
+  -webkit-text-fill-color: transparent;     /* hollow */
+  -webkit-text-stroke: var(--stroke) currentColor; /* outline */
+  text-shadow: none;                        /* ensure no blur/fill effect */
+  paint-order: stroke fill;
+}
+
+/* Firefox / non-WebKit fallback: sharp pseudo-outline (no blur) */
+@supports not (-webkit-text-stroke: 1px #000) {
+  .marquee__word {
+    color: transparent;
+    text-shadow:
+      1px 0   var(--lime), -1px 0   var(--lime),
+      0   1px var(--lime),  0  -1px var(--lime),
+      1px 1px var(--lime), -1px 1px var(--lime),
+      1px -1px var(--lime), -1px -1px var(--lime);
+  }
+}
+
+/* Animations — move exactly one full track width */
+@keyframes marquee-a {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee-b {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(0); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track,
+  .marquee__track--clone {
+    animation: none;
+    transform: none;
+    position: static;
+  }
+}
+
+/* Optional utilities */
+.marquee--faster { --speed: 14s; }
+.marquee--slower { --speed: 22s; }
+.marquee--thin   { --stroke: 2px; }
+.marquee--thick  { --stroke: 4px; }
+
+/* --------- OPTIONAL: filled-with-black-stroke variant --------- */
+/* Add class .marquee--filled to the wrapper if you ever need it. */
+.marquee--filled .marquee__word {
+  -webkit-text-fill-color: var(--lime);
+  color: var(--lime);
+  -webkit-text-stroke: 2px #000;
+  text-shadow: none;
+}

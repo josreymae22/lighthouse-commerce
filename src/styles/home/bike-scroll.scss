@@ -1,0 +1,223 @@
+:root { --lime: #d2fd81; }
+
+/* =========================
+   SECTION & BACKGROUND
+   ========================= */
+.bike {
+  position: relative;
+  height: 170vh;              /* room for the ollie arc */
+  background: #0f231d;
+  overflow: clip;
+}
+
+.bike__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  isolation: isolate;
+}
+
+/* BG via CSS var: --bg set from TSX */
+.bike__bg {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat var(--bg);
+  filter: brightness(.58) contrast(1.02);
+  will-change: transform;
+  z-index: 0;
+}
+
+/* =========================
+   HARD-EDGE LEFT OVERLAY
+   ========================= */
+/* Solid dark left, crisp vertical edge at center */
+.bike__stage::before {
+  --edge: 50%;      /* edge position (50% = center) */
+  --leftAlpha: .90; /* darkness of the left panel */
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,var(--leftAlpha)) 0%,
+    rgba(0,0,0,var(--leftAlpha)) var(--edge),
+    rgba(0,0,0,0) var(--edge),
+    rgba(0,0,0,0) 100%
+  );
+}
+
+/* =========================
+   LAYOUT
+   ========================= */
+.bike__content {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  z-index: 2; /* above overlay */
+}
+
+.bike__copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* left title | right title */
+  align-items: start;
+  padding: clamp(20px, 4vw, 56px);
+}
+
+/* =========================
+   TITLES (SVG on both sides)
+   ========================= */
+.bike__headline {
+  --title-size: clamp(58px, 7.6vw, 120px);
+  --stroke-w: clamp(3px, 0.45vw, 5px);
+  --center-gutter: clamp(8px, 1.2vw, 20px); /* ← NEW: tiny space near the edge */
+
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* outline | fill */
+  gap: 0;                          /* we'll control spacing manually */
+  align-content: start;
+}
+
+/* LEFT: Outline (RIGHT-ALIGNED) */
+.bike__strokeTitle {
+  width: min(40vw, 640px);
+  height: auto;
+  align-self: start;
+  justify-self: end;                /* push toward center */
+  margin-right: var(--center-gutter); /* ← NEW: creates the little space */
+}
+.bike__strokeTitle text {
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: .9;
+
+  font-size: var(--title-size);
+  fill: transparent;
+  stroke: var(--lime);
+  stroke-width: var(--stroke-w);
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  filter:
+    drop-shadow(0 0 0.8px rgba(210,253,129,.95))
+    drop-shadow(0 0 8px rgba(210,253,129,.28));
+}
+
+/* RIGHT: Solid fill (LEFT-ALIGNED) */
+.bike__fillTitleSvg {
+  width: min(40vw, 640px);
+  height: auto;
+  align-self: start;
+  justify-self: start; /* push toward center */
+  /* optional: if you want symmetric spacing on the right too, uncomment: */
+  /* margin-left: var(--center-gutter); */
+}
+.bike__fillTitleSvg text {
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: .92; /* slight optical tweak */
+  font-size: var(--title-size);
+  fill: var(--lime);
+  stroke: none;
+}
+
+/* =========================
+   SUB COPY (bottom-left)
+   ========================= */
+.bike__blurb {
+  grid-column: 1 / span 1;
+  align-self: end;
+  max-width: 420px;
+  margin-top: clamp(20px, 2vw, 28px);
+}
+.bike__kicker {
+  color: var(--lime);
+  font-family: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: .5px;
+  font-size: clamp(22px, 2.6vw, 34px);
+  margin: 0 0 8px;
+}
+.bike__text {
+  color: #d7ead0;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  max-width: 40ch;
+}
+.bike__cta { display: inline-block; }
+
+/* =========================
+   RIDER / SHADOW / BRAND
+   ========================= */
+.bike__rider {
+  position: absolute;
+  right: 28%;
+  bottom: -6%;
+  width: min(46vw, 760px);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.bike__shadow {
+  position: absolute;
+  right: 28%;
+  bottom: -6%;
+  translate: 0 100%;
+  width: min(38vw, 640px);
+  height: clamp(18px, 2.8vw, 34px);
+  background: radial-gradient(50% 50% at 50% 50%,
+    rgba(0,0,0,0.5) 0%,
+    rgba(0,0,0,0.06) 70%,
+    rgba(0,0,0,0) 100%);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, filter, opacity;
+}
+
+.bike__brand {
+  position: absolute;
+  right: clamp(12px, 4vw, 32px);
+  bottom: clamp(8px, 4vw, 28px);
+  width: min(32vw, 560px);
+  z-index: 1;
+  opacity: .95;
+  filter: drop-shadow(0 6px 24px rgba(0,0,0,.35));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1024px) {
+  .bike { height: 150vh; }
+  .bike__copy { grid-template-columns: 1fr; }
+  .bike__headline { grid-template-columns: 1fr; }
+  .bike__fillTitleSvg { justify-self: start; }
+  .bike__rider { right: 2%; width: min(64vw, 560px); bottom: -4%; }
+  .bike__shadow { right: 2%; width: min(54vw, 520px); }
+  .bike__brand { width: min(42vw, 420px); }
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  .bike { height: auto; }
+  .bike__stage { position: relative; height: auto; }
+}

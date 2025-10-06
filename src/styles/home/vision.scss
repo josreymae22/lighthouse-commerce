@@ -1,0 +1,98 @@
+/* --- Entrance animation (fade + slide up) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .5s ease, transform .5s ease;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Optional stagger support */
+.reveal[data-delay="1"] { transition-delay: .06s; }
+.reveal[data-delay="2"] { transition-delay: .12s; }
+.reveal[data-delay="3"] { transition-delay: .18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+
+.vision {
+  position: relative;
+  
+  
+  background: #0f231d;
+}
+
+/* 2-column full-bleed grid */
+.vision__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr; /* tweak ratio to taste */
+  min-height: clamp(420px, 70dvh, 760px);
+}
+
+/* LEFT: image with centered neon logo */
+.vision__media {
+  position: relative;
+  overflow: hidden;
+}
+.vision__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.05);
+}
+.vision__mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.vision__mark img {
+  height: clamp(56px, 10vw, 120px);
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,.35));
+}
+
+/* RIGHT: lime panel with copy and black logo bottom-right */
+.vision__panel {
+  position: relative;
+  background: var(--mantine-color-brand-4); /* #d2fd81 */
+  color: #0b1c16;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.vision__content {
+  max-width: 56ch;
+  padding: clamp(20px, 4vw, 48px);
+}
+.vision__text {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* black wordmark bottom-right */
+.vision__brand {
+  position: absolute;
+  right: clamp(16px, 2.6vw, 32px);
+  bottom: clamp(16px, 2.6vw, 32px);
+  height: clamp(46px, 10vw, 86px);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* responsive stack */
+@media (max-width: 1024px) {
+  .vision__grid {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+  .vision__panel { min-height: 380px; }
+}

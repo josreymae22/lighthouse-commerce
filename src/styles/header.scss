@@ -1,0 +1,42 @@
+.navpill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* base look (moved from inline styles) */
+  border: 2px solid var(--mantine-color-brand-4);
+  background: transparent;
+  color: var(--mantine-color-brand-4);
+  border-radius: 9999px;
+  padding-block: 10px;
+  padding-inline: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 300;
+
+  transition: border-color .22s ease, color .22s ease;
+}
+
+.navpill .navpill-underline {
+  position: absolute;
+  left: 14px; right: 14px; bottom: 6px;
+  height: 2px;
+  background-color: var(--mantine-color-brand-4);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .22s ease;
+  pointer-events: none;
+}
+
+/* Hover: hide border, draw underline */
+.navpill:hover { border-color: transparent; }
+.navpill:hover .navpill-underline { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .navpill,
+  .navpill .navpill-underline { transition: none !important; }
+}

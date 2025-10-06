@@ -1,0 +1,45 @@
+// src/styles/fonts.scss
+
+// -----------------------------
+// Config
+// -----------------------------
+$font-family-headings: "Cooper Hewitt", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+$font-path: "../assets/fonts";
+
+// If your files are “Copper Hewitt” or different weights, tweak here:
+$font-file-regular:   "CooperHewitt-Heavy.ttf";
+$font-file-medium:    "CooperHewitt-Heavy.ttf";    // optional
+$font-file-semibold:  "CooperHewitt-Heavy.ttf";    // optional
+$font-file-bold:      "CooperHewitt-Heavy.ttf";    // optional
+
+// -----------------------------
+// Helpers
+// -----------------------------
+@mixin font-face($name, $file, $weight: 400, $style: normal) {
+  @font-face {
+    font-family: $name;
+    src: url("#{$font-path}/#{$file}") format("truetype");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+// -----------------------------
+// Declarations
+// -----------------------------
+@include font-face("Cooper Hewitt", $font-file-regular, 400);
+@include font-face("Cooper Hewitt", $font-file-medium,  500);
+@include font-face("Cooper Hewitt", $font-file-semibold, 600);
+@include font-face("Cooper Hewitt", $font-file-bold,     700);
+
+// (Nice-to-have) Smoother rendering
+:root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Optional: a utility you can use globally if needed
+%heading-font {
+  font-family: $font-family-headings;
+}
